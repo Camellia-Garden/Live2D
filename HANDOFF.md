@@ -20,6 +20,8 @@
 | 本轮开始时的目录 | 仅 `.git`，无项目文件 |
 | 本轮开始时的提交 | 无提交；`git status` 显示 `No commits yet on main` |
 | 本轮开始时的远端核对 | `git ls-remote --symref origin HEAD refs/heads/main` 成功，无输出，未发现 HEAD 或 main 引用 |
+| 已推送的文档初始化提交 | `9932e385d07c495725b69adfaababa00b571ff58` |
+| 分支跟踪 | `main` 已设置跟踪 `origin/main` |
 | 当前阶段 | 需求收集与项目记录初始化 |
 
 提交和远端状态会变化，接手时执行下文命令重新核对。
@@ -68,6 +70,8 @@
 - 核对远端 HEAD 和 main 引用，命令成功但无输出。
 - 新建 `README.md`、`AGENTS.md` 与本文件，将实际进度和接手规则写入项目根目录。
 - 本次只处理文档和版本记录，不进入角色设计或实现阶段。
+- 文档已提交为 `9932e385d07c495725b69adfaababa00b571ff58`，首次推送成功，并核对远端 main 与本地 HEAD 一致。
+- 本次后续补记只将已发生的同步与验证结果写回本文件；不改变角色需求或实施状态。补记自身的提交号以 `git log -1 --oneline` 为准，避免在文件中写入无法自包含的当前提交哈希。
 
 ## 验证与同步记录
 
@@ -79,7 +83,21 @@
 - `git rev-parse --show-toplevel`：`E:/wyfx/live2D`。
 - `git ls-remote --symref origin HEAD refs/heads/main`：退出码 0，无输出。
 
-文档写入后的内容检查、暂存范围检查、提交和推送正在本轮执行；完成后在本节补充实际结果。当前没有应用工程，不适用构建、单元测试、模型加载或博客浏览器验证。
+文档与首次同步的实际验证结果：
+
+- 逐份读取三份文档，核对需求描述、文件引用及已完成 / 未开始的边界；内容仅包含项目记录，不含密钥或图片素材。
+- `git ls-remote origin`：初始化前退出码 0，无引用输出。
+- 使用 `git add -- README.md AGENTS.md HANDOFF.md` 按具体文件暂存。
+- `git diff --cached --check`：通过，无空白错误。
+- `git diff --cached --name-only`：仅 `AGENTS.md`、`HANDOFF.md`、`README.md`。
+- 首次提交：`9932e385d07c495725b69adfaababa00b571ff58`，说明为 `docs: initialize Live2D project progress and handoff`。
+- `git push -u origin main`：成功创建远端 main，并设置本地分支跟踪 origin/main。
+- 推送后 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 均返回上述提交哈希。
+- 首次推送后 `git status --short --branch`：仅 `## main...origin/main`，工作区干净。
+
+以上哈希和结果对应文档初始化提交；本节同步补记将另作一次文档提交。接手时应重新核对最终 HEAD 与远端状态，不把历史核验结果当作永久状态。
+
+当前没有应用工程，不适用构建、单元测试、模型加载或博客浏览器验证。
 
 ## 未完成与待确认
 
