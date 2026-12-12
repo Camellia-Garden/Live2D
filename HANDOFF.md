@@ -10,13 +10,13 @@
 
 - Cubism 5.3.05稳定版已安装在项目内 `Live2D Cubism 5.3/`，安装包签名为Live2D Inc.，免费试用已启用。Photoshop2025（26.0.0）的COM/JSX控制可用。
 - 单人正面底稿、暖灯衣装和面部补画在 `production/art/`，原画画布1024×1536，含真实透明像素。共用人物来自同一套图层，衣装各自分组。
-- **当前PSD：`production/psd/FoxSpirit_material_separation_v09.psd`；当前已保存并导出的工程：`production/model/FoxSpirit_v04.cmo3`。** PSD含35个制作图层及2个隐藏参考；模型移除隐藏参考后有35个ArtMesh、单张2048×2048纹理。
-- **当前导出：`production/model/export/FoxSpirit.moc3`、`FoxSpirit.model3.json`、`FoxSpirit.cdi3.json`、`FoxSpirit.2048/texture_00.png`。** MOC3为70016字节；本次从v04重新导出，已经包含PSD v09的衣摆修复。`export-v03-backup/`保存初版导出。
-- 实际绑定6个参数：`ParamOutfit`、左右`ParamEye*Open`、`ParamBreath`、`ParamAngleZ`、`ParamBodyAngleZ`。其余默认参数未绑定，不算已完成动作。Body_Sway→Body_Breath→Head_Tilt形成共用形变层级；身体Z实际幅度约±1.5°，头部Z约±2°。
-- 衣装参数0=庭院、1=暖灯，5个庭院网格与7个暖灯网格反向显隐，23个共用网格不参与换装。使用瞬时端点切换，未验收半透明渐变。
-- 12秒循环待机位于 `production/model/export/motions/idle.motion3.json`，包含基础眨眼、呼吸和头身轻摆；曲线不写入换装参数。
+- **当前PSD：`production/psd/FoxSpirit_material_separation_v10.psd`；当前已保存并导出的工程：`production/model/FoxSpirit_v06.cmo3`。** PSD含37个制作图层及2个隐藏参考；模型移除隐藏参考后有37个ArtMesh、单张2048×2048纹理。
+- **当前导出：`production/model/export/FoxSpirit.moc3`、`FoxSpirit.model3.json`、`FoxSpirit.cdi3.json`、`FoxSpirit.2048/texture_00.png`。** MOC3为71616字节；本次从v06重新导出，包含衣摆修复、独立尾摆与闭眼线条。`export-v03-backup/`、`export-v04-baseline/`及`export-v05-tail/`保留各阶段导出。
+- 实际绑定7个参数：`ParamOutfit`、左右`ParamEye*Open`、`ParamBreath`、`ParamAngleZ`、`ParamBodyAngleZ`、`ParamTailSway`。其余默认参数未绑定，不算已完成动作。Body_Sway→Body_Breath→Head_Tilt形成共用形变层级；身体Z实际幅度约±1.5°，头部Z约±2°。
+- 衣装参数0=庭院、1=暖灯，5个庭院网格与7个暖灯网格反向显隐，25个共用网格不参与换装。使用瞬时端点切换，未验收半透明渐变。
+- 12秒循环待机位于 `production/model/export/motions/idle.motion3.json`，包含基础眨眼、呼吸、头身轻摆与尾巴轻摆；曲线不写入换装参数。
 - 官方Viewer曾成功加载初版导出；最新修补版已用官方Cubism Core在本地WebGL预览加载并验证。此预览只支持当前模型的普通无剪贴网格，不是通用Live2D运行库，也未接入博客。
-- **最新运行检查通过**：7个动作时刻切换后，23个共用网格的顶点/透明度差值均为0，其他参数和动作时间不变；两套衣装透明度端点正确；5个动作参数分别影响预期网格；浏览器错误列表为空。记录为 `production/checks/runtime-verification.json`。
+- **最新运行检查通过**：7个动作时刻切换后，25个共用网格的顶点/透明度差值均为0，其他参数和动作时间不变；两套衣装透明度端点正确；6个动作参数分别影响预期网格；左右眼各5个开合值的显隐及对另一只眼的隔离检查通过；浏览器错误列表为空。记录为 `production/checks/runtime-verification.json`。
 - 最新实际运行截图为 `production/checks/runtime-day.png`、`runtime-night.png`、`runtime-closed-eyes.png`、`runtime-head-extreme.png`。已目视检查夜装与头身极值图；衣摆重复毛边已消除。`FoxSpirit-live-preview.webm`是实际MOC3渲染录制的12秒昼→夜→昼演示，不是静态图伪动画。
 
 ### 本轮修复及恢复记录
@@ -28,15 +28,32 @@
 - 用户17:18误关程序后已核实保存文件并重新打开继续，无模型丢失。根目录另存的两份PSD与制作版不同，完整归入 `production/psd/recovered-root-saves/`，不覆盖、不删除。
 - 原画、PSD、工程、预览、截图与脚本集中于 `production/`；安装包及官方资料集中于 `tools-local/`；软件安装于项目内。上述目录和 `assets-local/selected-outfits/`通过 `.git/info/exclude`排除，根目录只保留项目文档。
 
+### 2026-12-12 续做：独立尾摆与报告同步
+
+- 基础版报告已提交并推送 `abb7f47dde5838095b27148efc45c8b173f10751`，核对本地HEAD与远端main一致。该提交只含README、HANDOFF，不含模型素材。后续补记自身提交以实际Git记录为准。
+- v04工程及 `production/model/export-v04-baseline/`保留作本地回退点。另存v05，新增Tail_Sway旋转变形器（Rotation3），父级Body_Breath，仅包含共用尾巴；转轴置于衣装遮挡内。
+- 初测双向±2.5°外摆暴露手腕后方未补全区域，该试验不作为交付动作。最终ParamTailSway范围0..1，0为原姿态、1向内摆2.5°；待机采用6秒往返、参数0..0.75，不露出外摆缺口。需要更大幅度时应先补齐尾巴隐藏部分。
+- 更新待机、预览滑条和运行检查。实测尾摆仅改变尾巴网格，其余网格不动；通过实际昼夜按钮检查同一模型实例、切换瞬间时间不变、之后动画继续。已查看两套衣装尾摆极值及头身叠加极值截图。
+- 运行报告附MOC3、纹理及动作SHA256。演示录屏随最新版更新。一键预览已完成关闭旧服务后的重新启动检查，监听127.0.0.1；本地Node路径可用。
+- Cubism检查器数字字段需右键进入数值输入，参数关键点可右键吸附；左键点击后直接Ctrl+A可能变成全选模型。旋转变形器操作参照[官方手册](https://docs.live2d.com/zh-CHS/cubism-editor-manual/making-and-rotation-of-rotationdeformer/)，实际结果以导出检查为准。
+
+### 2026-12-12 续做：独立闭眼线条
+
+- 使用图像生成补画闭眼参考，完整源与提示词保存在 `production/art/closed-eyes-source-v1.png` 和同名 `.prompt.txt`。只提取两眼附近小块，不替换身体、衣装或其他五官。生成源SHA256：`80161b6b89da5b26ad05aa1dcbd51dc118c76cab678fb9f23935439eeb2f755a`。
+- `add-closed-eye-layers.jsx`在v09上增加EyeClosed_L/R，保存v10 PSD；新层默认隐藏，睁眼原图保留。v06工程继承v05，将两层加入Head_Tilt，随头身运动，重新排版2048纹理后导出。
+- 左右眼开合各有0、0.2、1关键点。0为原眼透明、闭眼线完全显示；0.2到1为闭眼线隐藏、原眼显示；0到0.2交叉过渡。原眼的竖向变形保留，半闭眼仍有压缩感，尚非独立眼睑/虹膜精修。
+- 已检查0、0.1、0.2、0.5、1的运行截图；完全闭眼不再保留金色虹膜。运行验证确认另一只眼不受影响，新增闭眼网格随Head_Tilt运动，换装仍保持状态连续。实际12秒演示已更新为v06。
+- Cubism纹理集的未排版项需要双击加入，再自动排版；仅执行自动排版不会加入未放置的新网格。保存时删除“未使用原画”仅清理工程内旧来源，不删除磁盘历史PSD。
+
 ### 运行与继续制作
 
 1. 双击 `production/preview/Start-Preview.cmd`。它调用本机Node，启动或复用本地服务并打开 `http://127.0.0.1:18741/`，服务只监听127.0.0.1。启动日志在 `production/checks/preview-server.log`。
-2. 编辑模型打开v04 `.cmo3`，修图打开v09 `.psd`；不要用低版本文件覆盖最新版。修改图层后按相同图层名重新导入现有模型，不要新建一批网格。
+2. 编辑模型打开v06 `.cmo3`，修图打开v10 `.psd`；不要用低版本文件覆盖最新版。修改图层后按相同图层名重新导入现有模型，不要新建一批网格。
 3. Cubism重新导出会覆盖model3.json中的动作引用，导出后运行 `node production/scripts/make-idle-motion.cjs`，再运行 `node production/scripts/verify-runtime.cjs`。验证脚本当前依赖本机Codex附带的Playwright和Edge。
 4. 需要更新演示时运行 `node production/scripts/record-preview.cjs`，通过浏览器MediaRecorder录制真实画布；不依赖未安装的Playwright ffmpeg。
 5. `production/scripts/desktop.ps1`可截图、点击、按键和拖拽。Cubism的Shift+方向键会移动网格，多选应使用Shift+点击；长路径宜粘贴后再点击确认，避免连续模拟按键丢字符。
 
-**未完成：**自然眼睑与独立虹膜、嘴型表情、耳尾/定仙游独立运动及物理；闭眼当前为整块眼部压缩，呼吸为轻微整体竖向形变。领口顶部轮廓仍偏平，拆分隐藏根部仍需精修；不能将基础可运行版称为精修最终模型。博客部署未开始。详细本地规格在 `production/production-plan.md`。
+**未完成：**自然眼睑过渡与独立虹膜、嘴型表情、耳朵/定仙游/头发独立运动及物理、尾巴隐藏部分补画与大幅动作；完全闭眼已使用单独线条，半闭眼仍压缩原眼，呼吸为轻微整体竖向形变。领口顶部轮廓仍偏平，拆分隐藏根部仍需精修；不能将基础可运行版称为精修最终模型。博客部署未开始。详细本地规格在 `production/production-plan.md`。
 
 最新确认：用户看过并排成品图后明确敲定暖灯款。两套衣装的款式和配色均已定稿：庭院款内白外红；暖灯款暖桃粉披风、奶油白毛边、象牙白内搭、深红系带与鞋子、少量香槟金刺绣。保留绿色定仙游。暖灯款以 `fox-courtyard-warm-peach-comparison-v1.png` 右侧为准，庭院款原定稿保持有效。
 
@@ -264,9 +281,9 @@
 | 造型与性格 | 两套衣装外观均已定稿；角色娇小毛茸茸、天真调皮、依恋与管家感；头部绿蝶为定仙游 |
 | 两套衣装 | 庭院款内白外红、暖灯款暖桃粉均获批；上线配置和对齐另行处理，切换仅改衣饰 |
 | 展示范围、半身 / 全身 / Q 版 | 已制作1024×1536全身基础模型；博客展示尺寸待验证 |
-| 是否已有模型或分层素材 | 有：PSD v09、CMO3 v04及MOC3导出，路径见顶部 |
+| 是否已有模型或分层素材 | 有：PSD v10、CMO3 v06及MOC3导出，路径见顶部 |
 | Live2D 编辑器、建模工具与制作协作方式 | Cubism5.3.05试用已启用，Photoshop2025可用 |
-| 模型参数、表情与动作范围 | 6个参数已绑定；12秒待机；精细眼嘴/耳尾/定仙游待做 |
+| 模型参数、表情与动作范围 | 7个参数已绑定；12秒待机含轻微尾摆；精细眼嘴/耳朵/定仙游待做 |
 | 上游组件版本、运行库和模型格式适配 | 当前Cubism5.3 MOC3与官方Core本地加载通过；未集成live2d-widget |
 | 桌面 / 手机展示方式、性能目标 | 尚未确定 |
 | 博客接入、正式部署与验收 | 未开始 |
