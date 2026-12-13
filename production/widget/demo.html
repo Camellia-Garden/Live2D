@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小狐仙 · 山茶庭院</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ef;color:#483f37;--accent:#9a4833;--line:#89766344;transition:color .35s,background .35s;font:16px/1.9 system-ui,sans-serif}
+body.night-mode{background:#172033;color:#f1e4d7;--accent:#f7b594;--line:#eeceaf45}
+header,main{width:min(820px,88%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+header strong,small{letter-spacing:.16em;font-size:12px;color:var(--accent)}button{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);background:transparent;padding:6px 17px;border-radius:28px;cursor:pointer}
+button:hover{color:var(--accent)}article{max-width:600px;margin:clamp(40px,10vh,110px) 0 15rem}h1{font:normal clamp(32px,6vw,53px)/1.4 Georgia,"Songti SC",serif;margin:.4em 0}p{margin:1.4em 0}code{display:block;border-block:1px solid var(--line);padding:1em 0;font-size:14px;color:var(--accent);overflow-wrap:anywhere}
+</style>
+<script defer src="./fox-spirit.js"></script>
+<body>
+<header><strong>CAMELLIA GARDEN</strong><button type="button" data-theme-toggle>切到夜间</button></header>
+<main><article>
+<small>庭院手记　/　小狐仙</small>
+<h1>在窗边陪你读一会儿</h1>
+<p>试着把鼠标从这行字移到页面另一侧，看看小狐仙的目光会不会跟过来。轻点她的脸，她会眨眨眼。碰一下耳尖，她还会吓一跳。</p>
+<p>等她开始晃尾巴时，点右上角换个天色。小管家会披上暖桃色的斗篷，刚才的动作也会接着做完。</p>
+<code>&lt;script defer src="./fox-spirit.js"&gt;&lt;/script&gt;</code>
+<p>想安静阅读时，用她身旁的小叉收起，点小花就能再见到她。</p>
+</article></main>
+<script>
+const toggle=document.querySelector('[data-theme-toggle]');
+toggle.onclick=()=>{toggle.textContent=document.body.classList.toggle('night-mode')?'切到日间':'切到夜间'};
+</script>
+</body></html>

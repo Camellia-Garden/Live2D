@@ -1,0 +1,84 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "FoxSpirit.moc3",
+    "Textures": [
+      "FoxSpirit.2048/texture_00.png"
+    ],
+    "DisplayInfo": "FoxSpirit.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/idle.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "motions/idleAlt.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        }
+      ],
+      "nap": [
+        {
+          "File": "motions/nap.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        }
+      ],
+      "glance": [
+        {
+          "File": "motions/glance.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        },
+        {
+          "File": "motions/glanceAlt.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        }
+      ],
+      "surprise": [
+        {
+          "File": "motions/surprise.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        }
+      ],
+      "wink": [
+        {
+          "File": "motions/wink.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        },
+        {
+          "File": "motions/winkAlt.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        }
+      ],
+      "peek": [
+        {
+          "File": "motions/peek.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        },
+        {
+          "File": "motions/peekAlt.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.27
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ]
+}

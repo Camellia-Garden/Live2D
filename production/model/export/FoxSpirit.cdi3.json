@@ -1,0 +1,339 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼 开闭"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "",
+			"Name": "左眼 微笑"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼 开闭"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "",
+			"Name": "右眼 微笑"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "眼珠 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "眼珠 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "左眉 上下"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "右眉 上下"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "",
+			"Name": "左眉 左右"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "",
+			"Name": "右眉 左右"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "",
+			"Name": "左眉 角度"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "",
+			"Name": "右眉 角度"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "",
+			"Name": "左眉 変形"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "",
+			"Name": "右眉 変形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "嘴 变形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "嘴 开闭"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "",
+			"Name": "脸颊泛红"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "身体旋转 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "身体旋转 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "身体旋转 Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "摇动 前发"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "",
+			"Name": "摇动 侧发"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "",
+			"Name": "摇动 后发"
+		},
+		{
+			"Id": "ParamOutfit",
+			"GroupId": "",
+			"Name": "Outfit"
+		},
+		{
+			"Id": "ParamTailSway",
+			"GroupId": "",
+			"Name": "Tail Sway"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Part16",
+			"Name": "FoxSpirit_material_separation_v10.psd(未找到对应图层)"
+		},
+		{
+			"Id": "Part2",
+			"Name": "07_Common_Ornaments"
+		},
+		{
+			"Id": "Part3",
+			"Name": "06_Common_Face_Details"
+		},
+		{
+			"Id": "Part4",
+			"Name": "05_Common_Head"
+		},
+		{
+			"Id": "Part5",
+			"Name": "04_Common_Front"
+		},
+		{
+			"Id": "Part6",
+			"Name": "03_Outfit_WarmLamp"
+		},
+		{
+			"Id": "Part7",
+			"Name": "02_Outfit_Courtyard"
+		},
+		{
+			"Id": "Part8",
+			"Name": "01_Common_Back"
+		},
+		{
+			"Id": "Part10",
+			"Name": "06_Common_Face_Details"
+		}
+	],
+	"ArtMeshes": [
+		{
+			"Id": "Ribbon_R",
+			"Name": "Ribbon_R"
+		},
+		{
+			"Id": "Ribbon_L",
+			"Name": "Ribbon_L"
+		},
+		{
+			"Id": "DingXianYou",
+			"Name": "DingXianYou"
+		},
+		{
+			"Id": "Flower",
+			"Name": "Flower"
+		},
+		{
+			"Id": "Mouth",
+			"Name": "Mouth"
+		},
+		{
+			"Id": "Brow_R",
+			"Name": "Brow_R"
+		},
+		{
+			"Id": "Brow_L",
+			"Name": "Brow_L"
+		},
+		{
+			"Id": "Eye_R",
+			"Name": "Eye_R"
+		},
+		{
+			"Id": "Eye_L",
+			"Name": "Eye_L"
+		},
+		{
+			"Id": "Underpaint_Mouth",
+			"Name": "Underpaint_Mouth"
+		},
+		{
+			"Id": "Underpaint_Brow_R",
+			"Name": "Underpaint_Brow_R"
+		},
+		{
+			"Id": "Underpaint_Brow_L",
+			"Name": "Underpaint_Brow_L"
+		},
+		{
+			"Id": "Underpaint_Eye_R",
+			"Name": "Underpaint_Eye_R"
+		},
+		{
+			"Id": "Underpaint_Eye_L",
+			"Name": "Underpaint_Eye_L"
+		},
+		{
+			"Id": "Common_Ear_L",
+			"Name": "Common_Ear_L"
+		},
+		{
+			"Id": "Common_Ear_R",
+			"Name": "Common_Ear_R"
+		},
+		{
+			"Id": "Common_Hair_Front",
+			"Name": "Common_Hair_Front"
+		},
+		{
+			"Id": "Head_Hair_Base_NeedsHiddenSeams",
+			"Name": "Head_Hair_Base_NeedsHiddenSeams"
+		},
+		{
+			"Id": "Hand_R",
+			"Name": "Hand_R"
+		},
+		{
+			"Id": "Hand_L",
+			"Name": "Hand_L"
+		},
+		{
+			"Id": "Night_CollarBow",
+			"Name": "Night_CollarBow"
+		},
+		{
+			"Id": "Night_Collar",
+			"Name": "Night_Collar"
+		},
+		{
+			"Id": "Night_Collar_R",
+			"Name": "Night_Collar_R"
+		},
+		{
+			"Id": "Night_Sleeve_L",
+			"Name": "Night_Sleeve_L"
+		},
+		{
+			"Id": "Night_Sleeve_R",
+			"Name": "Night_Sleeve_R"
+		},
+		{
+			"Id": "Night_Skirt",
+			"Name": "Night_Skirt"
+		},
+		{
+			"Id": "Night_Body",
+			"Name": "Night_Body"
+		},
+		{
+			"Id": "Day_Sleeve_L",
+			"Name": "Day_Sleeve_L"
+		},
+		{
+			"Id": "Day_Sleeve_R",
+			"Name": "Day_Sleeve_R"
+		},
+		{
+			"Id": "Day_SashBow",
+			"Name": "Day_SashBow"
+		},
+		{
+			"Id": "Day_Skirt",
+			"Name": "Day_Skirt"
+		},
+		{
+			"Id": "Day_Body",
+			"Name": "Day_Body"
+		},
+		{
+			"Id": "LegFoot_R",
+			"Name": "LegFoot_R"
+		},
+		{
+			"Id": "LegFoot_L",
+			"Name": "LegFoot_L"
+		},
+		{
+			"Id": "Tail_Visible_NeedsHiddenRoot",
+			"Name": "Tail_Visible_NeedsHiddenRoot"
+		},
+		{
+			"Id": "EyeClosed_R",
+			"Name": "EyeClosed_R"
+		},
+		{
+			"Id": "EyeClosed_L",
+			"Name": "EyeClosed_L"
+		}
+	]
+}

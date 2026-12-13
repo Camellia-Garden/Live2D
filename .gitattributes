@@ -1,0 +1,7 @@
+production/** text=auto eol=lf
+production/**/*.png binary
+production/**/*.moc3 binary
+production/**/*.cmo3 binary
+production/**/*.psd binary
+production/widget/fox-spirit.js binary
+production/preview/*.cmd text eol=crlf

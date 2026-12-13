@@ -1,16 +1,35 @@
 # 博客 Live2D 看板娘
 
-为个人博客设计专属角色，制作可用的 Live2D 模型，并完成网页看板娘接入。
+在博客的公共 HTML 模板中添加一次，放在 `</body>` 前、页面路由容器外。博客侧无需安装依赖或复制模型。
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/Camellia-Garden/Live2D@main/production/widget/fox-spirit.js"></script>
+```
+
+## 小狐仙
+
+默认在左下角展示半身。画布左侧留 32 像素，窗口宽度不超过 660 像素时留 12 像素。点脸眨单眼，轻点耳朵会吃惊。靠近角色可见收起按钮，点小花恢复。文章链接和按钮仍可点击。
+
+脚本监听博客的 `body.night-mode`，从「庭院小管家」切换到「暖灯小狐」时沿用同一实例和动作进度。也支持 `html.dark` 及 html 或 body 的 `data-theme="dark"` 或 `"night"`。
+
+可直接在上面的 script 标签里添加属性。
+
+| 属性 | 默认值 | 用途 |
+| --- | --- | --- |
+| `data-gap` / `data-mobile-gap` | 32 / 12 | 画布距侧边的像素数，调大即可往里移 |
+| `data-width` / `data-mobile-width` | 270 / 136 | 画布宽度上限，手机宽度填 0 可隐藏 |
+| `data-side` | left | 改成 right 可移到右下角 |
+| `data-theme` | 自动 | 用 day 或 night 固定衣装 |
+| `data-fps` / `data-z-index` | 30 / 80 | 帧率上限及层叠顺序 |
+
+组件使用 WebGL。脚本内含 Cubism Core、MOC3、纹理和动作，未压缩约 5.37 MiB。使用内容安全策略的网站需允许脚本来源、WebAssembly 和组件样式。Core 的版权声明保留在脚本中，使用条款见 [Live2D 许可说明](production/preview/vendor/LICENSE-Cubism-Core.md)。
 
 ## 当前进度
 
-**2026-12-13 单耳轻抖微调。** [打开半身预览](http://127.0.0.1:18741/?v=ears15&view=half) 后，关掉「自主小动作」可单独观察待机。耳尖摆幅略有增加，间隔稍短，第二下仍比第一下轻。录屏 `production/checks/FoxSpirit-ear-flick.webm` 约第 8 秒可见左侧耳朵轻抖，检查记录见 [HANDOFF.md](HANDOFF.md)。
+**2026-12-13** 已封装单文件组件，并在测试浏览器中临时接入[博客](https://camelliagarden.top)验证。线上博客尚未修改。
 
 头部转向、瞳孔、眉嘴、垂耳、定仙游扑翅与微光、系带回摆和新增的全身联动由本地网页配合模型网格呈现。单独使用 v06 的 MOC3 只能显示已有绑定支持的动作。新动作文件保存在本地导出目录，尚未在独立 Viewer 验证。博客未部署。
 
-**截至 2026-12-12，小狐仙的基础 Live2D 模型已制作、导出并通过本地运行检查。两套衣装为“庭院小管家”内白外红与“暖灯小狐”暖桃粉。已有分层 PSD、Cubism 工程、MOC3、待机动作和可交互预览；目前仍是需要精修的基础版。全部制作文件留在本项目目录；按用户最新追加要求同步进度文档，模型和素材不上传。**
-
-- 博客地址：[Camellia’s Blog](https://camelliagarden.top)。已读取公开源码，并查看用户提供的小狐仙同人图和博客昼夜壁纸示例；未做浏览器运行验证。
 - 小狐仙参考方向：娇小、毛茸茸，天真调皮、依恋又认真管家，体现养女儿般的照料与陪伴感。
 - **昼夜切换只换衣服、装饰及其配色**：同一模型的25个共用网格保持不变，5个庭院衣装与7个暖灯衣装网格反向显隐。本地检查7个动作时刻的共用顶点/透明度变化为0，其他参数及动作时间不重置。当前使用瞬时端点切换，未验收半透明渐变。
 - **庭院款外观已定稿**：朱砂红宽袖外衣、象牙白交领内衫与花裙、深红系带和红色布鞋，以 `fox-courtyard-red-white-approved-v1.png` 为准；旧杏色/青绿图保留为历史。
@@ -19,7 +38,6 @@
 - 已统一共用人物基底；切换衣装保持同一段待机动作。博客主题映射和实际接入尚未部署。
 - 参考图本地目录：`assets-local/selected-outfits/2026-12-11/`，未上传；来源、文件说明和历史选择见 HANDOFF。其他服装探索稿未采纳，当前不扩展衣装或角色候选。
 - v06 原生模型为 Cubism 5.3 格式，1024×1536 画布、37 个制作网格、单张 2048 纹理。基础动作包含左右眼独立开合、呼吸、头身 Z 轴轻摆和小幅尾摆。眼球、嘴型、耳饰与物理的原生绑定仍待制作。
-- 本轮仅同步README和HANDOFF；制作文件、图片、脚本与工具只保存在本地。仓库中的文档版本可回退，未上传素材不能通过Git恢复。
 - 详细进度、验证记录和下一步见 [HANDOFF.md](HANDOFF.md)；后续协作规则见 [AGENTS.md](AGENTS.md)。
 
 ## 参考项目
@@ -33,16 +51,17 @@
 
 1. 精修领口、尾根及拆分边缘；完全闭眼已使用独立线条，半闭眼仍有压缩感，需要自然眼睑与独立虹膜。
 2. 根据互动预览反馈调整节奏，再把眼球、头部转向、耳朵和定仙游等效果逐项做进 Cubism 工程，避免与网页效果重复叠加。
-3. 在小尺寸和昼夜背景下复核观感，再制定博客接入方案。没有执行博客部署。
+3. 在博客模板实际引入时复核不同设备上的文字遮挡和加载速度。
 
 ## 运行说明
 
-双击本地 `production/preview/Start-Preview.cmd` 启动预览（需要本机Node）。地址：[http://127.0.0.1:18741/](http://127.0.0.1:18741/)，只监听本机；关闭或重启电脑后可重新双击启动。
+双击 Windows 下的 `production/preview/Start-Preview.cmd`，或在仓库根目录执行以下命令。需要 Node.js。
 
-制作文件全部位于 `production/`：
+```sh
+node production/scripts/build-widget.cjs
+node production/preview/serve.cjs
+```
 
-- `psd/`：分层原画与历史版本；`recovered-root-saves/`保留用户关程序时另存的两份PSD，不覆盖制作版。
-- `model/`：可编辑 `.cmo3`；`model/export/`：最新导出 `.moc3`、`.model3.json`、纹理和动作。
-- `preview/`：本地预览；`scripts/`：制作与检查脚本；`checks/`：运行报告及截图。
+打开[一行引入示例](http://127.0.0.1:18741/widget/demo.html)或[动作检查器](http://127.0.0.1:18741/?view=half)。首次构建从已提交的组件读取内置 Core 供本地预览使用。修改 `production/widget/mount.js`、`production/preview/` 下的共用渲染代码或 `production/model/export/` 后重跑构建。修改动作生成脚本后，先运行 `node production/scripts/make-idle-motion.cjs` 重新生成曲线。
 
-当前为 PSD v10、CMO3 v06。最新互动演示在 `production/checks/FoxSpirit-interactions.webm`，原基础待机录屏为 `FoxSpirit-live-preview.webm`。重新导出步骤和已知限制见 [HANDOFF.md](HANDOFF.md) 顶部。
+安装 Playwright 和 Edge 后可用 `node production/scripts/check-widget.cjs` 检查本地示例和博客页面。追加脚本 URL 可直接验证远程组件。博客测试只在本机浏览器里替换响应内容。

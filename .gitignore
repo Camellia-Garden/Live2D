@@ -1,0 +1,15 @@
+# 本地制作资料、原始参考、历史版本和检查记录。发布文件按路径单独加入。
+/assets-local/
+/tools-local/
+/Live2D Cubism 5.3/
+/production/art/
+/production/checks/
+/production/layers/
+/production/psd/*
+!/production/psd/FoxSpirit_v10.psd
+/production/model/*.cmo3
+!/production/model/FoxSpirit_v06_public.cmo3
+/production/preview/vendor/live2dcubismcore.min.js
+/production/widget/*.tmp
+node_modules/
+.env*
