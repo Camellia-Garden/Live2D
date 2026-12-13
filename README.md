@@ -3,8 +3,10 @@
 在博客的公共 HTML 模板中添加一次，放在 `</body>` 前、页面路由容器外。博客侧无需安装依赖或复制模型。
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/Camellia-Garden/Live2D@main/production/widget/fox-spirit.js"></script>
+<script async src="https://cdn.jsdelivr.net/gh/Camellia-Garden/Live2D@72dbaf99361728888fe1060bad70ed4bd62d7abf/production/widget/fox-spirit.js"></script>
 ```
+
+这行固定使用已构建的版本，异步加载。需要跟随仓库更新时，可以把 `@` 到下一个斜杠之间的提交号换成 `main`，CDN 缓存更新会有延迟。
 
 ## 小狐仙
 
@@ -54,6 +56,8 @@
 3. 在博客模板实际引入时复核不同设备上的文字遮挡和加载速度。
 
 ## 运行说明
+
+仓库包含[可编辑 Cubism 工程 v06](production/model/FoxSpirit_v06_public.cmo3)、[分层 PSD v10](production/psd/FoxSpirit_v10.psd) 和[运行模型与动作](production/model/export/)。两份可编辑文件均已排除隐藏参考图，访客加载组件时无需下载它们。
 
 双击 Windows 下的 `production/preview/Start-Preview.cmd`，或在仓库根目录执行以下命令。需要 Node.js。
 

@@ -3,13 +3,14 @@ const path=require('node:path'),fs=require('node:fs'),assert=require('node:asser
 const file=path.resolve(__dirname,'../widget/fox-spirit.js'),dir=path.resolve(__dirname,'../checks');
 const source=fs.readFileSync(file,'utf8'),local='http://127.0.0.1:18741/widget/demo.html';
 const cdn=process.argv[2];
+if(cdn&&new URL(cdn).protocol!=='https:')throw Error('Expected an HTTPS script URL');
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
  const b=await chromium.launch({channel:'msedge',headless:true});
  try{
   const p=await b.newPage({viewport:{width:1300,height:850}});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log(m.text().slice(0,240))});
-  const ready=()=>p.waitForSelector('#camellia-fox[data-ready="true"]',{timeout:15000});
+  const ready=()=>p.waitForSelector('#camellia-fox[data-ready="true"]',{timeout:cdn?90000:15000});
   const snap=()=>p.evaluate(()=>{const h=document.getElementById('camellia-fox'),c=h.shadowRoot.querySelector('canvas'),r=c.getBoundingClientRect(),g=c.getContext('webgl');
    const w=c.width,height=Math.round(c.height*.54),pix=new Uint8Array(w*height*4);g.readPixels(0,c.height-height,w,height,g.RGBA,g.UNSIGNED_BYTE,pix);
    let opaque=0;for(let i=3;i<pix.length;i+=4)if(pix[i]>128)opaque++;
@@ -42,6 +43,8 @@ fs.mkdirSync(dir,{recursive:true});
   }
   await p.setViewportSize({width:1366,height:870});
   const src=cdn||'https://camelliagarden.top/fox-widget-test.js';
+  p.on('response',r=>{if(r.url()===src)console.log('widget',r.status(),r.headers()['content-type'])});
+  p.on('requestfailed',r=>{if(r.url()===src)console.warn('widget',r.failure())});
   // Intercept only in this test browser. Never modify the blog on the server.
   await p.route('**/*',async route=>{
    const r=route.request(),u=new URL(r.url());
@@ -49,7 +52,7 @@ fs.mkdirSync(dir,{recursive:true});
    if(r.method()!=='GET'||u.hostname!=='camelliagarden.top')return route.abort();
    if(r.isNavigationRequest()&&u.pathname==='/'){
     const response=await route.fetch();
-    const html=(await response.text()).replace('</head>','<script defer src="'+src+'"></script></head>');
+    const html=(await response.text()).replace('</head>','<script async src="'+src+'"></script></head>');
     return route.fulfill({response,body:html});
    }
    return route.continue();
