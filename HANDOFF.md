@@ -1,6 +1,25 @@
 # 工作报告与跨对话交接
 
-更新日期：2026-12-13（Asia/Shanghai）
+更新日期：2026-12-15（Asia/Shanghai）
+
+## 2026-12-15 博客已接入，当前固定版本
+
+**已核实。** 用户已将小狐仙接入[博客](https://camelliagarden.top/)。本轮读取了线上首页和 [companion-loader.js](https://camelliagarden.top/companion-loader.js)。加载器在页面绘制后择机异步加载 `data-widget-src` 指定的脚本。当前地址锁定在 `72dbaf99361728888fe1060bad70ed4bd62d7abf`，只向 Live2D 仓库推送新版不会改变博客显示的版本。本轮仅更新本仓库文档，未改博客、模型或运行包。
+
+**待切换。** 若要让今后的功能更新只在 Live2D 仓库完成，需在博客公共模板中将现有加载器标签替换为下行并发布一次。保留延迟加载，不要再添加第二个组件脚本。
+
+```html
+<script src="companion-loader.js" data-widget-src="https://cdn.jsdelivr.net/gh/Camellia-Garden/Live2D@main/production/widget/fox-spirit.js"></script>
+```
+
+**切换后的发布流程**
+
+1. 保持运行包路径和博客主题接口兼容。修改动作生成脚本时先运行 `node production/scripts/make-idle-motion.cjs`。修改模型时先更新 `production/model/export/` 下的运行文件。
+2. 在仓库根目录运行 `node production/scripts/build-widget.cjs`，启动本地预览并按 [README 运行说明](README.md#运行说明) 检查昼夜换装、跟随、交互和页面跳转。
+3. 将相关源码、变动的运行资源和重新生成的 `production/widget/fox-spirit.js` 一起提交并推送到 `main`。仅修改 PSD、CMO3 或源码不会自动重建运行包。
+4. 核对远端提交和 CDN 文件。重新打开博客，在浏览器网络面板确认实际请求的是 `Live2D@main/production/widget/fox-spirit.js`。按 [jsDelivr 缓存说明](https://github.com/jsdelivr/jsdelivr#caching)，分支缓存周期为 12 小时，更新可能延迟。已打开的页面需要重新加载。
+
+**回退。** 跟随分支时，可在 Live2D 仓库用 `git revert` 撤销有问题的发布提交，确认运行包也已恢复，再推送到 `main`。如需锁定已验证版本，可在博客端把 `@main` 换回 `@72dbaf99361728888fe1060bad70ed4bd62d7abf` 并重新发布博客。固定期间不会跟随分支更新。
 
 ## 2026-12-13 博客单行组件与发布范围
 
